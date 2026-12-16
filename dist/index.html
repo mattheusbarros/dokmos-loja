@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#115c35"><meta name="description" content="Explore os cosméticos Dokmos: cuidados para cabelos, pele, corpo e perfumaria."><title>Dokmos Cosméticos — Beleza que faz bem</title><link rel="icon" href="assets/logo.png"><script>try{if(localStorage.getItem("dokmos-theme-v1")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><link rel="stylesheet" href="styles.css?v=2"></head>
+<body>
+<a class="skip" href="#catalogo">Ir para produtos</a>
+<div class="announcement"><span>Beleza, bem-estar e oportunidades</span><a href="https://www.instagram.com/dokmoscosmeticosoficial/" target="_blank" rel="noopener noreferrer">Siga a Dokmos <span data-icon="instagram"></span></a></div>
+<header class="site-header">
+ <div class="header-main wrap">
+ <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" data-icon="menu"></button>
+ <a class="brand" href="#" aria-label="Dokmos Cosméticos — início"><img src="assets/logo.png" alt=""><span>dokmos<small>COSMÉTICOS</small></span></a>
+ <form class="search" id="search-form" role="search"><span data-icon="search"></span><input id="query" type="search" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off"><button type="submit" aria-label="Buscar" class="search-submit">Buscar</button></form>
+ <div class="header-actions">
+ <button id="theme-toggle" type="button" class="header-action theme-toggle" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro"><span id="theme-icon" data-icon="moon"></span><span id="theme-label" class="action-label">Tema escuro</span></button>
+ <button id="fav-toggle" class="header-action" aria-label="Favoritos" aria-pressed="false"><span data-icon="heart"></span><span class="action-label">Favoritos</span><i id="fav-count" hidden>0</i></button>
+ <button id="cart-toggle" class="header-action cart-toggle" aria-label="Abrir sacola"><span data-icon="bag"></span><span class="action-label">Sacola</span><i id="cart-count">0</i></button>
+ </div></div>
+ <nav class="nav wrap" id="nav" aria-label="Categorias"><button class="nav-item selected" data-filter="Todos">Todos os produtos</button><button class="nav-item" data-filter="Cabelos">Cabelos</button><button class="nav-item" data-filter="Facial">Cuidados faciais</button><button class="nav-item" data-filter="Corpo">Corpo e banho</button><button class="nav-item" data-filter="Perfumaria">Perfumaria</button><button class="nav-item" data-filter="Infantil">Infantil</button><button class="nav-item nav-highlight" data-filter="Novidades"><span data-icon="sparkles"></span> Novidades</button></nav>
+</header>
+<main>
+ <section class="hero" aria-label="Coleções em destaque">
+  <div class="hero-copy">
+   <div class="hero-eyebrow" id="hero-eyebrow"><span></span> LINHA CORPORAL</div>
+   <h1 id="hero-title">O seu momento<br>de <em>cuidar de si.</em></h1>
+   <p id="hero-desc">Transforme sua rotina em um ritual de bem-estar com a delicadeza e o perfume da linha Pistache.</p>
+   <button class="btn hero-cta" id="hero-shop">Conhecer a linha </button>
+   <div class="slider-controls"><button class="slide-arrow" id="prev-slide" aria-label="Destaque anterior" data-icon="left"></button><div id="slide-dots" class="dots" aria-label="Selecionar destaque"></div><button class="slide-arrow" id="next-slide" aria-label="Próximo destaque" data-icon="right"></button></div>
+  </div>
+  <div class="hero-art" id="hero-art">
+   <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+   <span class="hero-watermark" aria-hidden="true" id="hero-watermark">PISTACHE</span>
+   <div class="stage" aria-hidden="true"><div class="plinth top-plinth"></div><div class="plinth bottom-plinth"></div></div>
+   <div class="hero-product-wrap" id="hero-products"></div>
+   <div class="hero-caption" id="hero-caption"><span>DESPERTE OS SENTIDOS</span><strong>Linha Pistache</strong><small>Corpo &amp; banho</small></div>
+  </div>
+ </section>
+ <section class="perks wrap" aria-label="Facilidades da loja">
+  <div><span data-icon="sparkles"></span><p><strong>Cuide de você</strong><small>Beleza para cada rotina</small></p></div>
+  <div><span data-icon="bag"></span><p><strong>Monte sua sacola</strong><small>Escolha seus favoritos</small></p></div>
+  <div><span data-icon="message"></span><p><strong>Atendimento próximo</strong><small>Consulte seu pedido</small></p></div>
+ </section>
+ <section class="categories wrap" aria-labelledby="categorias">
+  <div class="section-heading"><div><h2 id="categorias">Encontre seu cuidado</h2><p>Escolha uma categoria e descubra o que combina com você.</p></div><button class="text-btn desktop-only" data-filter="Todos">Ver todos os produtos </button></div>
+  <div class="category-grid">
+  <button class="category" data-filter="Cabelos"><img src="assets/cat-cabelo.png" alt=""><strong>Cabelos</strong></button>
+  <button class="category" data-filter="Facial"><img src="assets/cat-pele.png" alt=""><strong>Facial</strong></button>
+  <button class="category" data-filter="Corpo"><span class="cat-image body-cat"><img src="assets/hero-hidratante-desodorante-pistache-230g.webp" alt=""></span><strong>Corpo &amp; banho</strong></button>
+  <button class="category" data-filter="Perfumaria"><img src="assets/cat-perfume.png" alt=""><strong>Perfumaria</strong></button>
+  <button class="category" data-filter="Infantil"><img src="assets/cat-infantil.png" alt=""><strong>Infantil</strong></button>
+  <button class="category" data-filter="Novidades"><span class="cat-image new-cat"><img src="assets/dolce-splash.webp" alt=""></span><strong>Novidades</strong></button>
+  </div>
+ </section>
+ <section class="catalog wrap" id="catalogo" aria-labelledby="catalog-title">
+  <div class="section-heading catalog-heading"><div><p class="eyebrow" id="catalog-eyebrow">ESCOLHAS PARA O DIA A DIA</p><h2 id="catalog-title">Descubra nossos produtos</h2><p id="catalog-subtitle">Autocuidado em todas as suas formas.</p></div><label class="sort"><span>Ordenar por</span><select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select></label></div>
+  <div class="filter-row"><div id="filters" class="filters" aria-label="Filtrar produtos"></div><span id="result-count" role="status"></span></div>
+  <div class="price-note"><span data-icon="info"></span> Vitrine demonstrativa: valores ilustrativos, sujeitos à confirmação pelo atendimento.</div>
+  <div id="products" class="product-grid"></div>
+  <div id="empty" class="empty-state" hidden><span data-icon="search"></span><h3>Nenhum produto encontrado</h3><p>Tente outra busca ou explore todas as categorias.</p><button class="btn primary" data-filter="Todos">Ver todos</button></div>
+  <div class="view-more" id="view-more"><button class="btn outline" id="show-more">Explorar mais produtos </button></div>
+ </section>
+ <section class="feature wrap"><div class="feature-panel"><div class="feature-photo"><img src="assets/rosa-editorial.jpg" alt="Produtos Dokmos da linha Rosa Mosqueta"></div><div class="feature-copy"><p class="eyebrow">UM RITUAL PARA VOCÊ</p><h2>O cuidado começa<br>nos detalhes.</h2><p>Descubra uma rotina de cuidados faciais com os produtos Rosa Mosqueta da Dokmos.</p><button class="btn primary" data-filter="Facial">Explorar cuidados faciais </button></div></div></section>
+ <section class="community"><div class="wrap community-inner"><div><p class="eyebrow">FAÇA PARTE</p><h2>Entre no mundo Dokmos.</h2><p>Acompanhe as coleções, novidades e oportunidades da marca em seus canais oficiais.</p></div><div class="community-actions"><a class="btn white" href="https://www.instagram.com/dokmoscosmeticosoficial/" target="_blank" rel="noopener noreferrer"><span data-icon="instagram"></span> Instagram</a><a class="btn ghost" href="https://linktr.ee/dokmoscosmeticosoficial" target="_blank" rel="noopener noreferrer">Canais oficiais </a></div></div></section>
+</main>
+<footer><div class="wrap footer-cols"><div><a class="brand" href="#"><img src="assets/logo.png" alt=""><span>dokmos<small>COSMÉTICOS</small></span></a><p>Beleza e bem-estar para transformar os seus momentos de autocuidado.</p></div><div><h3>Explore</h3><button data-filter="Cabelos">Cabelos</button><button data-filter="Facial">Facial</button><button data-filter="Corpo">Corpo &amp; banho</button><button data-filter="Perfumaria">Perfumaria</button></div><div><h3>Dokmos</h3><a href="https://dokmoscosmeticos.com.br/" target="_blank" rel="noopener noreferrer">Catálogo oficial</a><a href="https://linktr.ee/dokmoscosmeticosoficial" target="_blank" rel="noopener noreferrer">Seja um distribuidor</a><a href="https://www.instagram.com/dokmoscosmeticosoficial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linktr.ee/dokmoscosmeticosoficial" target="_blank" rel="noopener noreferrer">Atendimento</a></div><div class="footer-note"><h3>Sobre esta vitrine</h3><p>Projeto demonstrativo independente. Não realiza cobranças; confirme preços e estoque com a Dokmos.</p></div></div><div class="footer-bottom wrap"><small>Dokmos Cosméticos • Vitrine demonstrativa</small><small>Imagens e produtos: catálogo público da Dokmos.</small></div></footer>
+<dialog id="product-dialog" class="product-dialog"><button aria-label="Fechar detalhes" class="close-dialog icon-button" data-close="product-dialog" data-icon="close"></button><div id="product-detail"></div></dialog>
+<dialog id="cart-dialog" class="cart-dialog"><div class="drawer-head"><div><p class="eyebrow">SEU AUTOCUIDADO</p><h2>Minha sacola <span id="drawer-count"></span></h2></div><button aria-label="Fechar sacola" class="icon-button" data-close="cart-dialog" data-icon="close"></button></div><div class="cart-content" id="cart-content"></div><div class="cart-footer" id="cart-footer"><div class="subtotal"><span>Subtotal estimado</span><strong id="subtotal">R$ 0,00</strong></div><p>Valores de demonstração. Frete, estoque e preço final por consulta.</p><button class="btn primary full" id="checkout">Consultar pedido </button><button class="btn outline full" data-close="cart-dialog">Continuar comprando</button></div></dialog>
+<dialog id="checkout-dialog" class="checkout-dialog"><button aria-label="Fechar consulta" class="close-dialog icon-button" data-close="checkout-dialog" data-icon="close"></button><p class="eyebrow">RESUMO DA SACOLA</p><h2>Seu pedido está pronto para consulta.</h2><p>Copie a lista de produtos e entre em contato pelos canais oficiais para confirmar valores, entrega e disponibilidade. Nenhum pagamento é realizado aqui.</p><pre id="order-summary"></pre><button class="btn primary full" id="copy-order"><span data-icon="copy"></span> Copiar lista de produtos</button><a class="btn outline full" href="https://linktr.ee/dokmoscosmeticosoficial" target="_blank" rel="noopener noreferrer">Abrir canais de atendimento </a></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=2" defer></script>
+</body></html>
