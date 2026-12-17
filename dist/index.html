@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#115c35"><meta name="description" content="Explore os cosméticos Dokmos, monte sua sacola e solicite seu pedido pelo WhatsApp. Consulte preços e disponibilidade."><title>Dokmos Cosméticos — Beleza que faz bem</title><link rel="icon" href="assets/logo.png"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="theme-init.js?v=3"></script><link rel="stylesheet" href="styles.css?v=3"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#115c35"><meta name="description" content="Explore os cosméticos Dokmos, monte sua sacola e solicite seu pedido pelo WhatsApp. Consulte preços e disponibilidade."><title>Dokmos Cosméticos — Beleza que faz bem</title><link rel="icon" href="assets/logo.png"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><script src="theme-init.js?v=5"></script><link rel="stylesheet" href="styles.css?v=5"></head>
 <body>
 <a class="skip" href="#catalogo">Ir para produtos</a>
 <div class="announcement"><span>Seu ritual de beleza começa aqui • Pedidos pelo WhatsApp</span><a href="https://www.instagram.com/dokmoscosmeticosoficial/" target="_blank" rel="noopener noreferrer">Siga a Dokmos <span data-icon="instagram"></span></a></div>
@@ -8,7 +8,7 @@
  <div class="header-main wrap">
  <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" data-icon="menu"></button>
  <a class="brand" href="#" aria-label="Dokmos Cosméticos — início"><img src="assets/logo.png" alt=""><span>dokmos<small>COSMÉTICOS</small></span></a>
- <form class="search" id="search-form" role="search"><span data-icon="search"></span><input id="query" type="search" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off"><button type="submit" aria-label="Buscar" class="search-submit">Buscar</button></form>
+ <form class="search" id="search-form" role="search"><span data-icon="search"></span><input id="query" type="search" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off" aria-controls="search-suggestions"><button type="submit" aria-label="Buscar" class="search-submit">Buscar</button><div class="search-suggestions" id="search-suggestions" hidden aria-label="Sugestões de produtos"></div></form>
  <div class="header-actions">
  <button id="theme-toggle" type="button" class="header-action theme-toggle" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro"><span id="theme-icon" data-icon="moon"></span><span id="theme-label" class="action-label">Tema escuro</span></button>
  <button id="fav-toggle" class="header-action" aria-label="Favoritos" aria-pressed="false"><span data-icon="heart"></span><span class="action-label">Favoritos</span><i id="fav-count" hidden>0</i></button>
@@ -23,7 +23,7 @@
    <h1 id="hero-title">O seu momento<br>de <em>cuidar de si.</em></h1>
    <p id="hero-desc">Transforme sua rotina em um ritual de bem-estar com a delicadeza e o perfume da linha Pistache.</p>
    <button class="btn hero-cta" id="hero-shop">Conhecer a linha </button>
-   <div class="slider-controls"><button class="slide-arrow" id="prev-slide" aria-label="Destaque anterior" data-icon="left"></button><div id="slide-dots" class="dots" aria-label="Selecionar destaque"></div><button class="slide-arrow" id="next-slide" aria-label="Próximo destaque" data-icon="right"></button></div>
+   <div class="slider-controls"><button class="slide-arrow" id="prev-slide" aria-label="Destaque anterior" data-icon="left"></button><div id="slide-dots" class="dots" aria-label="Selecionar destaque"></div><button class="slide-arrow" id="next-slide" aria-label="Próximo destaque" data-icon="right"></button><button class="slide-arrow auto-control" id="slide-auto" aria-label="Pausar destaques automáticos" aria-pressed="false"></button></div>
   </div>
   <div class="hero-art" id="hero-art">
    <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
@@ -49,15 +49,27 @@
   <button class="category" data-filter="Novidades"><span class="cat-image new-cat"><img src="assets/dolce-splash.webp" alt=""></span><strong>Novidades</strong></button>
   </div>
  </section>
+ <section id="collections" class="collections wrap" aria-labelledby="collections-title">
+  <div class="section-heading"><div><h2 id="collections-title">Explore por coleção</h2><p>Encontre produtos da mesma linha.</p></div><div class="rail-controls"><button class="icon-button" id="collection-prev" aria-label="Coleções anteriores" data-icon="left"></button><button class="icon-button" id="collection-next" aria-label="Próximas coleções" data-icon="right"></button></div></div>
+  <div id="collection-cards" class="collection-grid"></div>
+ </section>
+ <section class="ritual wrap" id="ritual" aria-labelledby="ritual-title">
+  <div class="ritual-panel">
+   <div class="ritual-copy"><span class="ritual-symbol" data-icon="sparkles"></span><h2 id="ritual-title">Encontre sua combinação</h2><p>Escolha seu tipo de cuidado e a faixa de preço para descobrir produtos da Dokmos.</p>
+   <div class="ritual-fields"><label for="ritual-focus">Tipo de cuidado</label><select id="ritual-focus"><option value="Corpo">Corpo e banho</option><option value="Cabelos">Cabelos</option><option value="Facial">Facial</option><option value="Perfumaria">Perfumaria</option><option value="Infantil">Infantil</option></select><label for="ritual-budget">Preço estimado por produto</label><select id="ritual-budget"><option value="1000000">Qualquer valor</option><option value="40">Até R$ 40</option><option value="60">Até R$ 60</option><option value="100">Até R$ 100</option><option value="150">Até R$ 150</option></select></div></div>
+   <div class="ritual-results"><div class="ritual-result-top"><h3>Sugestões para você</h3><span id="ritual-count" role="status"></span></div><div id="ritual-products" class="ritual-grid"></div><div class="ritual-summary" id="ritual-summary"><div><small>Subtotal estimado</small><strong id="ritual-total">R$ 0,00</strong></div><button type="button" class="btn primary" id="ritual-add"><span data-icon="bag"></span> Adicionar seleção à sacola</button></div><p class="ritual-note">Sugestões baseadas nas suas preferências. Valores ilustrativos, a confirmar pelo WhatsApp.</p></div>
+  </div>
+ </section>
  <section class="catalog wrap" id="catalogo" aria-labelledby="catalog-title">
-  <div class="section-heading catalog-heading"><div><p class="eyebrow" id="catalog-eyebrow">ESCOLHAS PARA O DIA A DIA</p><h2 id="catalog-title">Descubra nossos produtos</h2><p id="catalog-subtitle">Autocuidado em todas as suas formas.</p></div><label class="sort"><span>Ordenar por</span><select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select></label></div>
+  <div class="section-heading catalog-heading"><div><p class="eyebrow" id="catalog-eyebrow">ESCOLHAS PARA O DIA A DIA</p><h2 id="catalog-title">Descubra nossos produtos</h2><p id="catalog-subtitle">Autocuidado em todas as suas formas.</p></div><div class="catalog-selects"><label class="sort"><span>Coleção</span><select id="collection-filter"><option value="">Todas as linhas</option></select></label><label class="sort"><span>Ordenar por</span><select id="sort"><option value="featured">Destaques</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select></label></div></div>
   <div class="filter-row"><div id="filters" class="filters" aria-label="Filtrar produtos"></div><span id="result-count" role="status"></span></div>
   <div class="price-note"><span data-icon="info"></span> Valores ilustrativos: confirme preço, estoque e condições de entrega pelo WhatsApp.</div>
   <div id="products" class="product-grid"></div>
   <div id="empty" class="empty-state" hidden><span data-icon="search"></span><h3>Nenhum produto encontrado</h3><p>Tente outra busca ou explore todas as categorias.</p><button class="btn primary" data-filter="Todos">Ver todos</button></div>
   <div class="view-more" id="view-more"><button class="btn outline" id="show-more">Explorar mais produtos </button></div>
  </section>
- <section class="feature wrap"><div class="feature-panel"><div class="feature-photo"><img src="assets/rosa-editorial.jpg" alt="Produtos Dokmos da linha Rosa Mosqueta"></div><div class="feature-copy"><p class="eyebrow">UM RITUAL PARA VOCÊ</p><h2>O cuidado começa<br>nos detalhes.</h2><p>Descubra uma rotina de cuidados faciais com os produtos Rosa Mosqueta da Dokmos.</p><button class="btn primary" data-filter="Facial">Explorar cuidados faciais </button></div></div></section>
+ <section class="recent wrap" id="recent" hidden aria-labelledby="recent-title"><div class="section-heading"><div><h2 id="recent-title">Vistos recentemente</h2><p>Volte aos produtos que você descobriu.</p></div><button class="text-btn" id="clear-recent">Limpar histórico</button></div><div id="recent-products" class="recent-grid"></div></section>
+ <section class="feature wrap"><div class="feature-panel"><div class="feature-photo"><img src="assets/rosa-editorial.jpg" alt="Produtos Dokmos da linha Rosa Mosqueta"></div><div class="feature-copy"><p class="eyebrow">UM RITUAL PARA VOCÊ</p><h2>O cuidado começa<br>nos detalhes.</h2><p>Descubra uma rotina de cuidados faciais com os produtos Rosa Mosqueta da Dokmos.</p><button class="btn primary" data-collection="Rosa Mosqueta">Explorar Rosa Mosqueta</button></div></div></section>
  <section class="order-guide wrap" id="como-comprar" aria-labelledby="order-guide-title">
  <div class="section-heading"><div><h2 id="order-guide-title">Compre com atendimento personalizado</h2><p>Escolha seus produtos e conclua o pedido em uma conversa.</p></div></div>
  <div class="order-steps">
@@ -76,5 +88,5 @@
 <a class="floating-contact" data-contact href="https://wa.me/5582993922831" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp"><span data-icon="message"></span><span>WhatsApp</span></a>
 <nav class="mobile-dock" aria-label="Acesso rápido da loja"><button type="button" id="dock-catalog"><span data-icon="grid"></span><span>Catálogo</span></button><button type="button" id="dock-fav"><span data-icon="heart"></span><span>Favoritos</span></button><button type="button" id="dock-cart"><span class="dock-icon" data-icon="bag"></span><span>Sacola <b id="dock-cart-count">0</b></span></button><a data-contact href="https://wa.me/5582993922831" target="_blank" rel="noopener noreferrer"><span data-icon="message"></span><span>WhatsApp</span></a></nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=3" defer></script>
+<script src="catalog.js?v=5" defer></script><script src="catalog-schema.js?v=5" defer></script><script src="app.js?v=5" defer></script><script src="experience.js?v=5" defer></script>
 </body></html>
