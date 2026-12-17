@@ -76,3 +76,48 @@
  .mobile-menu{width:36px;height:40px}
 }
 [data-theme="dark"] .cart-line img{mix-blend-mode:normal}
+
+/* Direct, customer-initiated WhatsApp ordering and mobile navigation */
+.order-guide{padding-block:6px 58px}
+.order-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.order-step{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;gap:16px;align-items:flex-start;background:var(--wash)}
+.step-icon{display:grid;place-items:center;width:43px;height:43px;flex-shrink:0;border-radius:50%;color:var(--green);background:#e4efe1}
+.order-step h3{font-size:1.05rem;line-height:1.25;margin:0 0 8px;font-weight:650}
+.order-step p{font-size:.91rem;line-height:1.55;color:var(--muted)}
+.order-help{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--muted);font-size:.86rem;line-height:1.45}
+.order-help>span:first-child{color:var(--green);flex-shrink:0}
+.order-help .text-btn{margin-left:auto}
+.footer-contact{display:flex;align-items:center;gap:8px;font-weight:650}
+.footer-contact svg{width:18px;height:18px;color:var(--green)}
+.floating-contact{position:fixed;z-index:8;bottom:25px;right:max(26px,calc((100vw - 1400px)/2));display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:50px;min-height:52px;background:#155d36;color:#fff;box-shadow:0 7px 24px #0c352a32;border:1px solid #e9f3e1;font-weight:650;font-size:.95rem;transition:transform .15s,background .2s}
+.floating-contact:hover{background:#0f4529;transform:translateY(-2px)}
+.whatsapp-btn svg{width:21px;height:21px}
+.order-summary-box{background:var(--wash);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.order-summary-box pre{border:0;background:transparent;max-height:210px;margin:0;padding:15px}
+.summary-subtotal{padding:14px 15px;border-top:1px solid var(--line)}
+.order-summary-box small{display:block;padding:0 15px 14px;color:var(--muted);font-size:.76rem;line-height:1.5}
+.back-to-cart{justify-content:center;text-align:center;padding-bottom:0}
+.detail-copy .detail-whatsapp{white-space:normal}
+.mobile-dock{display:none}
+[data-theme="dark"] .step-icon{color:#b5e4ae;background:#263e2d}
+[data-theme="dark"] .floating-contact{background:#a1d6a2;color:#122d1b;border-color:#a1d6a2}
+[data-theme="dark"] .floating-contact:hover{background:#b9e3b3}
+@media(max-width:800px){
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .floating-contact{display:none}
+ .mobile-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:8;inset:auto 0 0;background:white;border-top:1px solid var(--line);padding:7px 6px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 28px #0b392214}
+ .mobile-dock button,.mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--green);font-size:.7rem;min-height:49px;font-weight:650;border-radius:6px;padding:4px;white-space:nowrap}
+ .mobile-dock svg{width:21px;height:21px}
+ .mobile-dock a{background:var(--wash)}
+ .dock-icon{position:relative}
+ .mobile-dock b{font-weight:700}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom));width:max-content}
+ .order-guide{padding-block:0 32px}
+ .order-steps{grid-template-columns:1fr;gap:9px}
+ .order-step{padding:16px;gap:14px}
+ .order-help{flex-wrap:wrap;align-items:center}
+ .order-help .text-btn{margin-left:0;white-space:normal;width:100%;padding-top:0}
+ [data-theme="dark"] .mobile-dock{background:#192b20}
+ .detail-copy .detail-controls{flex-wrap:wrap}
+ .detail-controls .btn{min-width:130px}
+}

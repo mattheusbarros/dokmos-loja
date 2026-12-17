@@ -1,6 +1,6 @@
 # Dokmos Cosméticos — Vitrine demonstrativa
 
-Loja estática responsiva, feita com HTML, CSS e JavaScript, sem bibliotecas externas. As imagens foram obtidas no catálogo público https://dokmoscosmeticos.com.br/ e o perfil indicado é https://www.instagram.com/dokmoscosmeticosoficial/.
+Vitrine estática responsiva, feita com HTML, CSS e JavaScript, sem bibliotecas externas. Inclui tema claro/escuro, catálogo, favoritos, sacola e solicitação de pedidos via WhatsApp. As imagens foram obtidas no catálogo público https://dokmoscosmeticos.com.br/ e o perfil indicado é https://www.instagram.com/dokmoscosmeticosoficial/.
 
 ## Publicar no Vercel
 
@@ -20,4 +20,4 @@ Catálogo, preços, referências e slides: `dist/app.js`. Layout: `dist/styles.c
 
 ## Antes de comercializar
 
-A vitrine usa dados de demonstração de preço e não está ligada a pagamento, estoque ou logística. O usuário monta sua sacola, copia o pedido e consulta os canais oficiais. Substitua os preços e dados de atendimento por informações comerciais autorizadas. Confirme também a permissão de uso público das imagens e marca.
+A vitrine usa dados de demonstração de preço e não está ligada a pagamento, estoque ou logística. O usuário monta sua sacola, revisa o pedido e abre o WhatsApp para enviar a mensagem ao atendimento definido pelo responsável pela vitrine (número configurável em dist/app.js, no HTML e no rodapé). A mensagem não é enviada automaticamente; estoque, preço, entrega e pagamento são combinados pelo atendimento. Os cabeçalhos de segurança estão em vercel.json e a política de conteúdo básica também em index.html. Confirme os preços, os dados de atendimento e a permissão de uso público das imagens e marca antes de comercializar. Não cole chaves de API ou credenciais no código cliente.
